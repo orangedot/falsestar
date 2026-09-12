@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Outer Ring Gradient -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0e5ec" />
+      <stop offset="50%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#b8c2d0" />
+    </linearGradient>
+
+    <!-- Gold Star Facet Gradients -->
+    <linearGradient id="goldTopLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4b8" />
+      <stop offset="100%" stop-color="#e6b800" />
+    </linearGradient>
+    <linearGradient id="goldTopRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd700" />
+      <stop offset="100%" stop-color="#b38600" />
+    </linearGradient>
+    <linearGradient id="goldBottom" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffcc00" />
+      <stop offset="100%" stop-color="#997300" />
+    </linearGradient>
+
+    <!-- Glitch Star Gradient -->
+    <linearGradient id="glitchStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b" />
+      <stop offset="60%" stop-color="#311b92" />
+      <stop offset="100%" stop-color="#4a148c" />
+    </linearGradient>
+
+    <!-- Glow & Shadow Filters -->
+    <filter id="cyanGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="-3" dy="0" stdDeviation="3" flood-color="#00f0ff" flood-opacity="0.8" />
+    </filter>
+    <filter id="magentaGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="2" stdDeviation="3" flood-color="#ff0077" flood-opacity="0.8" />
+    </filter>
+  </defs>
+
+  <!-- Background Circle & Border Ring -->
+  <circle cx="256" cy="256" r="240" fill="#f8fafc" stroke="url(#ringGrad)" stroke-width="16" />
+  <circle cx="256" cy="256" r="216" fill="none" stroke="#cbd5e1" stroke-width="4" opacity="0.6" />
+
+  <!-- GLITCH DIGITAL SHADOW STAR (Offset Right) -->
+  <g transform="translate(45, 12)">
+    <!-- Cyan Glitch Ghost -->
+    <path d="M 270,110 L 295,180 L 370,180 L 310,225 L 330,295 L 270,250 L 210,295 L 230,225 L 170,180 L 245,180 Z"
+          fill="#00f0ff" opacity="0.7" filter="url(#cyanGlow)" transform="translate(-8, -4)" />
+
+    <!-- Magenta Glitch Ghost -->
+    <path d="M 270,110 L 295,180 L 370,180 L 310,225 L 330,295 L 270,250 L 210,295 L 230,225 L 170,180 L 245,180 Z"
+          fill="#ff0077" opacity="0.7" filter="url(#magentaGlow)" transform="translate(8, 4)" />
+
+    <!-- Core Dark Digital Star -->
+    <path d="M 270,110 L 295,180 L 370,180 L 310,225 L 330,295 L 270,250 L 210,295 L 230,225 L 170,180 L 245,180 Z"
+          fill="url(#glitchStarGrad)" />
+
+    <!-- Pixelated Scanline & Artifact Blocks -->
+    <rect x="230" y="160" width="120" height="6" fill="#00f0ff" opacity="0.9" />
+    <rect x="290" y="175" width="70" height="8" fill="#ff0077" opacity="0.9" />
+    <rect x="260" y="200" width="110" height="7" fill="#00f0ff" opacity="0.8" />
+    <rect x="210" y="220" width="80" height="6" fill="#ffffff" opacity="0.9" />
+    <rect x="300" y="235" width="60" height="9" fill="#ff0077" opacity="0.85" />
+    <rect x="270" y="260" width="75" height="5" fill="#00f0ff" opacity="0.9" />
+    
+    <!-- Micro Pixel Artifact Floating Particles -->
+    <rect x="380" y="150" width="10" height="4" fill="#00f0ff" />
+    <rect x="365" y="195" width="12" height="5" fill="#ff0077" />
+    <rect x="350" y="240" width="14" height="4" fill="#00f0ff" />
+    <rect x="340" y="275" width="8" height="4" fill="#ffffff" />
+  </g>
+
+  <!-- GOLDEN STAR (Foreground Left) -->
+  <g transform="translate(-25, 10)">
+    <!-- Main Star Path Split into 3D Facets -->
+    <!-- Center point: (210, 240) -->
+    
+    <!-- Top Point Left Facet -->
+    <polygon points="210,110 210,240 185,180" fill="url(#goldTopLeft)" />
+    <!-- Top Point Right Facet -->
+    <polygon points="210,110 210,240 235,180" fill="url(#goldTopRight)" />
+
+    <!-- Right Point Top Facet -->
+    <polygon points="310,180 210,240 235,180" fill="url(#goldTopLeft)" />
+    <!-- Right Point Bottom Facet -->
+    <polygon points="310,180 210,240 250,225" fill="url(#goldBottom)" />
+
+    <!-- Bottom Right Point Upper Facet -->
+    <polygon points="270,295 210,240 250,225" fill="url(#goldTopRight)" />
+    <!-- Bottom Right Point Lower Facet -->
+    <polygon points="270,295 210,240 210,250" fill="url(#goldBottom)" />
+
+    <!-- Bottom Left Point Lower Facet -->
+    <polygon points="150,295 210,240 210,250" fill="url(#goldBottom)" />
+    <!-- Bottom Left Point Upper Facet -->
+    <polygon points="150,295 210,240 170,225" fill="url(#goldTopLeft)" />
+
+    <!-- Left Point Bottom Facet -->
+    <polygon points="110,180 210,240 170,225" fill="url(#goldBottom)" />
+    <!-- Left Point Top Facet -->
+    <polygon points="110,180 210,240 185,180" fill="url(#goldTopRight)" />
+  </g>
+</svg>
